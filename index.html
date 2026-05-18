@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio de Evidencias – Unidad 2 | Juan Manuel Martínez</title>
+  <style>
+    :root {
+      --verde:    #3ddc84;
+      --verde-os: #1b5e20;
+      --fondo:    #0d1117;
+      --card:     #161b22;
+      --border:   #30363d;
+      --texto:    #e6edf3;
+      --gris:     #8b949e;
+      --acento:   #58a6ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,17,23,.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem 2rem;
+    }
+    .nav-brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.05rem; }
+    .nav-brand svg { color: var(--verde); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--gris); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--verde); }
+
+    /* ── HERO ── */
+    header.hero {
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, #1b5e2055 0%, transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: #3ddc8420;
+      color: var(--verde);
+      border: 1px solid #3ddc8440;
+      border-radius: 2rem;
+      padding: .25rem 1rem;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    header.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; }
+    header.hero h1 span { color: var(--verde); }
+    header.hero p.subtitulo {
+      color: var(--gris); font-size: 1.05rem; max-width: 540px; margin: 1rem auto 0;
+    }
+    .hero-meta {
+      display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .meta-chip {
+      display: flex; align-items: center; gap: .5rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: .5rem; padding: .5rem 1rem; font-size: .85rem;
+    }
+    .meta-chip .label { color: var(--gris); }
+    .meta-chip .valor { color: var(--texto); font-weight: 600; }
+
+    /* ── SECCIÓN GENÉRICA ── */
+    main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    section { margin-bottom: 4rem; }
+    .section-title {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: 1.5rem; font-weight: 700; margin-bottom: 1.75rem;
+      padding-bottom: .75rem; border-bottom: 2px solid var(--border);
+    }
+    .section-title .num {
+      background: var(--verde); color: #000;
+      border-radius: .35rem; padding: .1rem .55rem;
+      font-size: .9rem; font-weight: 800;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      transition: border-color .2s, transform .15s;
+    }
+    .card:hover { border-color: #3ddc8460; transform: translateY(-2px); }
+
+    /* ── VENTAJAS ANDROID STUDIO ── */
+    .ventajas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .ventaja-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      padding: 1.5rem;
+      position: relative; overflow: hidden;
+      transition: border-color .2s, transform .15s;
+    }
+    .ventaja-card:hover { border-color: #3ddc8460; transform: translateY(-3px); }
+    .ventaja-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--verde);
+    }
+    .ventaja-num {
+      font-size: 2.5rem; font-weight: 900;
+      color: #3ddc8420; line-height: 1; margin-bottom: .5rem;
+    }
+    .ventaja-card h3 { font-size: 1rem; color: var(--verde); margin-bottom: .5rem; }
+    .ventaja-card p  { color: var(--gris); font-size: .9rem; }
+
+    /* ── PROYECTOS ── */
+    .proyecto-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      margin-bottom: 2rem;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .proyecto-card:hover { border-color: #58a6ff60; }
+    .proyecto-header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 1rem; padding: 1.25rem 1.5rem;
+      background: linear-gradient(90deg, #161b22, #0d1117);
+      border-bottom: 1px solid var(--border);
+    }
+    .proyecto-title-group { display: flex; align-items: center; gap: .75rem; }
+    .proyecto-icon {
+      width: 44px; height: 44px; border-radius: .5rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .proyecto-header h3 { font-size: 1.15rem; }
+    .proyecto-header .tech { color: var(--gris); font-size: .8rem; margin-top: .1rem; }
+    .repo-link {
+      color: var(--gris); font-size: .8rem; text-decoration: none;
+      word-break: break-all;
+    }
+    .repo-link:hover { color: var(--acento); }
+    .proyecto-body { padding: 1.5rem; }
+    .proyecto-body p { color: var(--gris); margin-bottom: 1.25rem; }
+
+    .features {
+      display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem;
+    }
+    .feature-tag {
+      background: #1f2428; border: 1px solid var(--border);
+      color: var(--acento); border-radius: 2rem;
+      padding: .2rem .75rem; font-size: .78rem;
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-block {
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: .5rem;
+      overflow: auto;
+      margin: 1rem 0;
+    }
+    .code-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .5rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: #161b22;
+    }
+    .code-header span { font-size: .78rem; color: var(--gris); }
+    .copy-btn {
+      background: none; border: none; color: var(--gris);
+      cursor: pointer; font-size: .75rem; padding: .2rem .5rem;
+      border-radius: .3rem; transition: color .2s, background .2s;
+    }
+    .copy-btn:hover { color: var(--verde); background: #3ddc8415; }
+    .copy-btn.copied { color: var(--verde); }
+    pre {
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: .82rem;
+      line-height: 1.6;
+      tab-size: 4;
+    }
+
+    /* Syntax coloring – manual tokens */
+    .kw  { color: #ff7b72; }
+    .ty  { color: #ffa657; }
+    .fn  { color: #d2a8ff; }
+    .st  { color: #a5d6ff; }
+    .co  { color: #8b949e; font-style: italic; }
+    .nu  { color: #79c0ff; }
+    .an  { color: #3ddc84; }
+
+    /* ── REFLEXIÓN ── */
+    blockquote {
+      border-left: 4px solid var(--verde);
+      padding: 1rem 1.5rem;
+      background: #3ddc840a;
+      border-radius: 0 .5rem .5rem 0;
+      color: var(--texto);
+      font-style: italic;
+      margin: 1rem 0;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline { position: relative; padding-left: 1.75rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: .35rem; top: 0; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .tl-item { position: relative; margin-bottom: 1.5rem; }
+    .tl-dot {
+      position: absolute; left: -1.4rem; top: .3rem;
+      width: 12px; height: 12px;
+      background: var(--verde); border-radius: 50%;
+      border: 2px solid var(--fondo);
+    }
+    .tl-item h4 { font-size: .95rem; color: var(--acento); }
+    .tl-item p  { color: var(--gris); font-size: .88rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--gris); font-size: .85rem;
+    }
+    footer a { color: var(--acento); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: .75rem 1rem; }
+      .nav-links { gap: .9rem; }
+      .proyecto-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="nav-brand">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M1 18.5q-.825 0-1.412-.587T-1 16.5v-13q0-.825.588-1.412T1 1.5h22q.825 0 1.413.588T25 3.5v13q0 .825-.587 1.413T23 18.5H1Zm5.5-2l2-2-2-2-1 1-1-1-2 2 2 2 1-1 1 1Zm5.35 0 4.5-4.5-1.4-1.4-3.1 3.1-1.1-1.1-1.4 1.4 2.5 2.5Z"/>
+    </svg>
+    Portafolio Unidad 2
+  </div>
+  <ul class="nav-links">
+    <li><a href="#android-studio">Android Studio</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#contenidos">Contenidos</a></li>
+    <li><a href="#reflexion">Reflexión</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero">
+  <div class="badge">Portafolio de Evidencias · Unidad 2</div>
+  <h1>Desarrollo de <span>Aplicaciones Móviles</span><br>con Android Studio</h1>
+  <p class="subtitulo">Evidencias de aprendizaje del proceso de formación en programación para dispositivos móviles usando Java y el paradigma de orientación a objetos.</p>
+  <div class="hero-meta">
+    <div class="meta-chip"><span class="label">Estudiante</span><span class="valor">Juan Manuel Martínez</span></div>
+    <div class="meta-chip"><span class="label">Módulo</span><span class="valor">Programación Dispositivos Móviles</span></div>
+    <div class="meta-chip"><span class="label">Unidad</span><span class="valor">2 · Saber 3</span></div>
+    <div class="meta-chip"><span class="label">Lenguaje</span><span class="valor">Java · Android Studio</span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ═══════════════ 1 · ANDROID STUDIO ═══════════════ -->
+  <section id="android-studio">
+    <h2 class="section-title"><span class="num">1</span>Entrada: Android Studio — Tres Ventajas Significativas</h2>
+
+    <p style="color:var(--gris); margin-bottom:1.5rem;">
+      Luego de estudiar los tutoriales y videos propuestos sobre el desarrollo de aplicaciones para dispositivos
+      móviles, identifiqué las siguientes ventajas del entorno de desarrollo Android Studio:
+    </p>
+
+    <div class="ventajas-grid">
+
+      <div class="ventaja-card">
+        <div class="ventaja-num">01</div>
+        <h3>Editor visual de interfaces (Layout Editor)</h3>
+        <p>
+          Android Studio ofrece un editor visual drag-and-drop que permite diseñar interfaces directamente sobre
+          un dispositivo simulado, generando automáticamente el código XML correspondiente. Esto elimina la
+          necesidad de escribir manualmente cada atributo de posición y tamaño, reduciendo el tiempo de diseño y
+          los errores de sintaxis. La vista dividida (diseño + XML) permite entender la correspondencia exacta
+          entre el código y lo que ve el usuario final.
+        </p>
+      </div>
+
+      <div class="ventaja-card">
+        <div class="ventaja-num">02</div>
+        <h3>Emulador integrado y depuración en tiempo real</h3>
+        <p>
+          El AVD (Android Virtual Device) integrado en el IDE permite ejecutar y depurar aplicaciones sin
+          necesidad de un dispositivo físico. El depurador de Android Studio permite colocar breakpoints,
+          inspeccionar variables y analizar el estado de la aplicación línea a línea desde el mismo entorno,
+          lo que agiliza enormemente el proceso de identificación y corrección de errores durante el desarrollo.
+        </p>
+      </div>
+
+      <div class="ventaja-card">
+        <div class="ventaja-num">03</div>
+        <h3>Sistema de construcción Gradle y gestión de dependencias</h3>
+        <p>
+          Gradle permite gestionar fácilmente las dependencias de terceros, configurar diferentes variantes de
+          compilación (debug/release) y automatizar tareas del ciclo de vida del proyecto. Declarar una librería
+          en <code>build.gradle.kts</code> es suficiente para que el IDE la descargue e integre automáticamente,
+          lo que simplifica la colaboración en equipo y el mantenimiento del proyecto a largo plazo.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ 2 · PROYECTOS ═══════════════ -->
+  <section id="proyectos">
+    <h2 class="section-title"><span class="num">2</span>Proyectos Desarrollados</h2>
+
+    <!-- ─── PROYECTO 1: CONTEO ELECTORAL ─── -->
+    <div class="proyecto-card">
+      <div class="proyecto-header">
+        <div class="proyecto-title-group">
+          <div class="proyecto-icon" style="background:#1a3a1a;">🗳️</div>
+          <div>
+            <h3>Conteo Electoral</h3>
+            <div class="tech">Java · Android Studio · POO · Event Listeners</div>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/juanmartinez069-glitch/Conteo-Electoral" target="_blank">github.com/juanmartinez069-glitch/Conteo-Electoral</a>
+      </div>
+      <div class="proyecto-body">
+        <p>
+          Aplicación de votación que permite registrar votos para tres candidatos (Iván Cepeda, El Tigre, Valeria Álvarez),
+          validando que el elector sea mayor de 18 años. Al finalizar la votación determina el ganador, gestiona empates
+          entre dos o tres candidatos e indica diferencia de votos.
+        </p>
+        <div class="features">
+          <span class="feature-tag">Validación de edad</span>
+          <span class="feature-tag">Contadores de votos</span>
+          <span class="feature-tag">Detección de empate</span>
+          <span class="feature-tag">Event Listeners</span>
+          <span class="feature-tag">Toast messages</span>
+          <span class="feature-tag">Switch/case</span>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>MainActivity.java — registrarVoto()</span>
+            <button class="copy-btn" onclick="copiar(this)">Copiar</button>
+          </div>
+<pre><span class="kw">private void</span> <span class="fn">registrarVoto</span>(<span class="kw">int</span> candidato) {
+
+    <span class="kw">if</span> (!votacionActiva) {
+        Toast.<span class="fn">makeText</span>(<span class="kw">this</span>, <span class="st">"La votación ya ha finalizado."</span>, Toast.LENGTH_SHORT).<span class="fn">show</span>();
+        <span class="kw">return</span>;
+    }
+
+    <span class="kw">int</span> edad = Integer.<span class="fn">parseInt</span>(etEdad.getText().<span class="fn">toString</span>().<span class="fn">trim</span>());
+
+    <span class="kw">if</span> (edad &lt; <span class="nu">18</span>) {
+        Toast.<span class="fn">makeText</span>(<span class="kw">this</span>, <span class="st">"El elector es menor de edad y no puede votar."</span>,
+            Toast.LENGTH_LONG).<span class="fn">show</span>();
+        <span class="kw">return</span>;
+    }
+
+    <span class="kw">switch</span> (candidato) {
+        <span class="kw">case</span> <span class="nu">1</span>: votosCandidato1++; <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="nu">2</span>: votosCandidato2++; <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="nu">3</span>: votosCandidato3++; <span class="kw">break</span>;
+    }
+    <span class="fn">actualizarContadores</span>();
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PROYECTO 2: CONTROL DE NOTAS ─── -->
+    <div class="proyecto-card">
+      <div class="proyecto-header">
+        <div class="proyecto-title-group">
+          <div class="proyecto-icon" style="background:#1a2a3a;">📊</div>
+          <div>
+            <h3>Control de Notas</h3>
+            <div class="tech">Java · Android Studio · POO · Cálculo ponderado</div>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/juanmartinez069-glitch/ControlNotas" target="_blank">github.com/juanmartinez069-glitch/ControlNotas</a>
+      </div>
+      <div class="proyecto-body">
+        <p>
+          Aplicación para calcular la nota definitiva de estudiantes usando cuatro notas con porcentajes distintos
+          (20%, 30%, 15%, 35%). Valida que cada nota esté en el rango de 1.0 a 5.0, lleva conteo de cuántos
+          estudiantes aprueban o pierden, y muestra el resumen final al presionar "Finalizar".
+        </p>
+        <div class="features">
+          <span class="feature-tag">Cálculo ponderado</span>
+          <span class="feature-tag">Validación de rango 1–5</span>
+          <span class="feature-tag">Contador aprobados/reprobados</span>
+          <span class="feature-tag">Lambda listeners</span>
+          <span class="feature-tag">Toast messages</span>
+          <span class="feature-tag">String.format()</span>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>MainActivity.java — registrarEstudiante()</span>
+            <button class="copy-btn" onclick="copiar(this)">Copiar</button>
+          </div>
+<pre><span class="co">// Ponderación: 20% | 30% | 15% | 35%</span>
+<span class="kw">double</span> definitiva = (nota1 * <span class="nu">0.20</span>)
+                  + (nota2 * <span class="nu">0.30</span>)
+                  + (nota3 * <span class="nu">0.15</span>)
+                  + (nota4 * <span class="nu">0.35</span>);
+
+totalEstudiantes++;
+<span class="kw">if</span> (definitiva &lt; <span class="nu">3.0</span>) {
+    estudiantesPerdieron++;
+}
+
+<span class="ty">String</span> estado = definitiva &gt;= <span class="nu">3.0</span> ? <span class="st">"APROBÓ"</span> : <span class="st">"PERDIÓ"</span>;
+tvNotaActual.<span class="fn">setText</span>(
+    <span class="st">"Estudiante #"</span> + totalEstudiantes +
+    <span class="st">" → Definitiva: "</span> + String.<span class="fn">format</span>(<span class="st">"%.2f"</span>, definitiva) +
+    <span class="st">"  "</span> + estado
+);</pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Validación de notas</span>
+            <button class="copy-btn" onclick="copiar(this)">Copiar</button>
+          </div>
+<pre><span class="kw">private boolean</span> <span class="fn">notaValida</span>(<span class="kw">double</span> nota) {
+    <span class="kw">return</span> nota &gt;= <span class="nu">1.0</span> &amp;&amp; nota &lt;= <span class="nu">5.0</span>;
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PROYECTO 3: CAJERO ELECTRÓNICO ─── -->
+    <div class="proyecto-card">
+      <div class="proyecto-header">
+        <div class="proyecto-title-group">
+          <div class="proyecto-icon" style="background:#2a1a1a;">🏧</div>
+          <div>
+            <h3>Cajero Electrónico</h3>
+            <div class="tech">Java · Android Studio · SharedPreferences · Persistencia</div>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/juanmartinez069-glitch/CajeroElectronico" target="_blank">github.com/juanmartinez069-glitch/CajeroElectronico</a>
+      </div>
+      <div class="proyecto-body">
+        <p>
+          Simulación de un cajero electrónico que permite realizar consignaciones y retiros con validación de
+          saldo insuficiente. El saldo persiste entre sesiones gracias a <strong>SharedPreferences</strong>,
+          usando conversión <code>double ↔ long</code> para garantizar precisión decimal. Si se intenta retirar
+          más del saldo disponible, la transacción se bloquea con un mensaje en rojo.
+        </p>
+        <div class="features">
+          <span class="feature-tag">SharedPreferences</span>
+          <span class="feature-tag">Persistencia de datos</span>
+          <span class="feature-tag">Validación saldo insuficiente</span>
+          <span class="feature-tag">double↔long bit casting</span>
+          <span class="feature-tag">Feedback visual por colores</span>
+          <span class="feature-tag">editor.apply()</span>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>MainActivity.java — cargarSaldo() y guardarSaldo()</span>
+            <button class="copy-btn" onclick="copiar(this)">Copiar</button>
+          </div>
+<pre><span class="kw">private void</span> <span class="fn">cargarSaldo</span>() {
+    <span class="ty">SharedPreferences</span> prefs = <span class="fn">getSharedPreferences</span>(<span class="st">"CajeroPrefs"</span>, MODE_PRIVATE);
+    <span class="co">// SharedPreferences no soporta double; se convierte a long y viceversa</span>
+    saldo = Double.<span class="fn">longBitsToDouble</span>(
+        prefs.<span class="fn">getLong</span>(<span class="st">"saldo"</span>, Double.<span class="fn">doubleToLongBits</span>(<span class="nu">0.0</span>))
+    );
+    <span class="fn">actualizarVista</span>();
+}
+
+<span class="kw">private void</span> <span class="fn">guardarSaldo</span>() {
+    <span class="ty">SharedPreferences</span> prefs = <span class="fn">getSharedPreferences</span>(<span class="st">"CajeroPrefs"</span>, MODE_PRIVATE);
+    <span class="ty">SharedPreferences.Editor</span> editor = prefs.<span class="fn">edit</span>();
+    editor.<span class="fn">putLong</span>(<span class="st">"saldo"</span>, Double.<span class="fn">doubleToLongBits</span>(saldo));
+    editor.<span class="fn">apply</span>(); <span class="co">// escribe en segundo plano</span>
+}</pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Validación de retiro — saldo insuficiente</span>
+            <button class="copy-btn" onclick="copiar(this)">Copiar</button>
+          </div>
+<pre><span class="kw">if</span> (monto &gt; saldo) {
+    tvMensaje.<span class="fn">setText</span>(<span class="st">"Transaccion invalida: saldo insuficiente."</span>);
+    tvMensaje.<span class="fn">setTextColor</span>(<span class="nu">0xFFFF5252</span>); <span class="co">// rojo</span>
+    <span class="kw">return</span>;
+}
+saldo -= monto;
+<span class="fn">guardarSaldo</span>();
+<span class="fn">actualizarVista</span>();</pre>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════ 3 · CONTENIDOS DE LA UNIDAD ═══════════════ -->
+  <section id="contenidos">
+    <h2 class="section-title"><span class="num">3</span>Contenidos Estudiados — Unidad 2</h2>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h4>Tutorial: Suma de dos números</h4>
+        <p>Primer acercamiento a la creación de interfaces en Android Studio. Se aprendió a colocar componentes
+        EditText y Button, leer datos del usuario y mostrar resultados mediante un TextView, todo conectado
+        mediante la instanciación de objetos en Java.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h4>Videos: Área (Primera, Segunda y Tercera Parte)</h4>
+        <p>Se profundizó en el diseño de interfaces, la conversión de tipos de datos (String ↔ double),
+        la declaración de variables, la instanciación de objetos de interfaz con <code>findViewById()</code>,
+        la implementación de clases, métodos y programación de eventos bajo el paradigma POO.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h4>Tarea 1 — Saber 2: Aplicaciones básicas (Conteo Electoral)</h4>
+        <p>Desarrollo de la práctica de Conteo Electoral. Se aplicaron conceptos de validación de datos de
+        entrada, estructuras switch/case, expresiones lambda para listeners y manejo de múltiples
+        Activities.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h4>Video: Almacenamiento SharedPreferences</h4>
+        <p>Estudio del mecanismo de persistencia interna de Android. Se comprendió cómo abrir un archivo
+        de preferencias con un nombre clave, leer y escribir valores primitivos, y el funcionamiento
+        asíncrono de <code>editor.apply()</code> vs <code>editor.commit()</code>.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h4>Videos: Juego de Azar (Primera y Segunda Parte)</h4>
+        <p>Se estudió la generación de números aleatorios, la comparación de valores y la implementación
+        de retroalimentación al usuario indicando si el número ingresado es mayor, menor o igual al
+        generado. En la segunda parte se integró SharedPreferences para persistir el puntaje entre
+        sesiones de la aplicación.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <h4>Tarea 2 — Saber 2: Control de Notas y Cajero Electrónico</h4>
+        <p>Desarrollo de las prácticas de Control de Notas (cálculo ponderado, validación de rangos,
+        conteo de reprobados) y Cajero Electrónico (consignaciones, retiros, validación de saldo,
+        persistencia del saldo con SharedPreferences entre sesiones).</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ 4 · REFLEXIÓN ═══════════════ -->
+  <section id="reflexion">
+    <h2 class="section-title"><span class="num">4</span>Reflexiones por Tarea</h2>
+
+    <div class="card">
+      <h3 style="color:var(--verde); margin-bottom:.6rem;">Entrada Android Studio</h3>
+      <p style="color:var(--gris);">
+        Estudiar los videos del área me ayudó a entender cómo funciona el entorno de Android Studio por dentro.
+        Al principio me costó un poco diferenciar entre el diseño en XML y el código Java, pero una vez que
+        entendí que son dos capas separadas que se conectan con <code>findViewById()</code>, todo empezó a tener
+        más sentido. Las tres ventajas que identifiqué las noté directamente mientras trabajaba en los proyectos.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--verde); margin-bottom:.6rem;">Tarea 1 — Conteo Electoral</h3>
+      <p style="color:var(--gris);">
+        Esta fue la primera práctica donde tuve que manejar varios botones y una lógica un poco más elaborada.
+        Lo que más me costó fue manejar correctamente los casos de empate al finalizar la votación, porque
+        había que contemplar que dos o los tres candidatos podían quedar con el mismo número de votos.
+        Cuando logré que funcionara bien fue satisfactorio porque sentí que realmente estaba aplicando
+        lo de la programación orientada a objetos con métodos propios.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--verde); margin-bottom:.6rem;">Tarea 2 — Control de Notas</h3>
+      <p style="color:var(--gris);">
+        Me pareció una práctica útil porque el ejercicio es algo que se usa en la realidad. Implementar la
+        validación de que cada nota esté entre 1.0 y 5.0 me hizo pensar en cómo los programas deben protegerse
+        de entradas incorrectas del usuario. El cálculo ponderado fue sencillo una vez que tuve claros los
+        porcentajes, y el contador de estudiantes que pierden fue fácil de llevar con una variable acumuladora.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--verde); margin-bottom:.6rem;">Tarea 3 — Cajero Electrónico</h3>
+      <p style="color:var(--gris);">
+        Esta fue la práctica que más me gustó porque se sentía como una aplicación real. Lo nuevo aquí fue
+        usar SharedPreferences para que el saldo no se perdiera al cerrar la app, y entender por qué hay
+        que convertir el <code>double</code> a <code>long</code> para poderlo guardar. La validación del
+        saldo insuficiente también fue interesante de implementar porque hay que pensar en qué pasa si
+        el usuario intenta retirar más de lo que tiene.
+      </p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>Portafolio de Evidencias · Unidad 2 · Juan Manuel Martínez ·
+    <a href="https://github.com/juanmartinez069-glitch" target="_blank">@juanmartinez069-glitch</a>
+  </p>
+</footer>
+
+<script>
+  function copiar(btn) {
+    const pre = btn.closest('.code-block').querySelector('pre');
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '¡Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copiar';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // Scroll suave para los links del navbar
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
